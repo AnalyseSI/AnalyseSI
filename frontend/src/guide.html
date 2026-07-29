@@ -1,0 +1,432 @@
+<h1 id="guide-header">Guide d'utilisation — AnalyseSI</h1>
+
+<p>AnalyseSI est un outil de <strong>modélisation Merise</strong> qui permet de concevoir visuellement un Modèle Conceptuel de Données (MCD) et de générer automatiquement le script SQL correspondant.</p>
+
+<hr>
+
+<h2 id="sommaire">Sommaire</h2>
+<ol>
+  <li><a href="#1-prise-en-main">Prise en main</a></li>
+  <li><a href="#2-creer-un-modele">Créer un modèle</a></li>
+  <li><a href="#3-ajouter-des-entites">Ajouter des entités</a></li>
+  <li><a href="#4-ajouter-des-associations">Ajouter des associations</a></li>
+  <li><a href="#5-lier-entites-et-associations">Lier entités et associations</a></li>
+  <li><a href="#6-le-canvas-interactif">Le canvas interactif</a></li>
+  <li><a href="#7-generer-le-sql">Générer le SQL</a></li>
+  <li><a href="#8-importer-des-donnees">Importer des données</a></li>
+  <li><a href="#9-sauvegarder-son-travail">Sauvegarder son travail</a></li>
+  <li><a href="#10-le-dictionnaire-de-donnees">Le dictionnaire de données</a></li>
+  <li><a href="#11-reverse-engineering">Reverse engineering</a></li>
+  <li><a href="#12-raccourcis-et-astuces">Raccourcis et astuces</a></li>
+</ol>
+
+<hr>
+
+<h2 id="1-prise-en-main">1. Prise en main</h2>
+
+<h3>Interface</h3>
+
+<div class="guide-diagram">
+  <div class="gd-header">
+    <span>📐 AnalyseSI · 📂 Importer · 💾 Sauvegarder · 📄 Nouveau · MySQL ▼ · ⚡ Générer · ❓</span>
+  </div>
+  <div class="gd-split">
+    <div class="gd-left">
+      <div class="gd-tabs">📐 Modèle ｜ 📚 Dictionnaire ｜ 📜 SQL</div>
+      <div class="gd-tree">
+        <div class="gd-entity">🏛️ CLIENT</div>
+        <div class="gd-attr">🔑 id_client INT</div>
+        <div class="gd-attr">nom VARCHAR(50)</div>
+        <div class="gd-entity" style="margin-top:8px;">🏛️ COMMANDE</div>
+        <div class="gd-attr">🔑 id_commande INT</div>
+        <div class="gd-attr">date DATE</div>
+      </div>
+    </div>
+    <div class="gd-divider"></div>
+    <div class="gd-right">
+      <div class="gd-label">Canvas MCD</div>
+      <div class="gd-canvas">
+        <div class="mcd-block entity">
+          <div class="mcd-head">CLIENT</div>
+          <div class="mcd-body">🔑 id_client INT<br>nom VARCHAR(50)</div>
+        </div>
+        <div class="mcd-line-h">
+          <span class="mcd-card">(0,N)</span>
+          <div class="mcd-conn"></div>
+          <span class="mcd-card">(1,1)</span>
+        </div>
+        <div class="mcd-block assoc">
+          <div class="mcd-head">passe</div>
+          <div class="mcd-body">(date)</div>
+        </div>
+        <div class="mcd-line-h">
+          <span class="mcd-card"></span>
+          <div class="mcd-conn"></div>
+          <span class="mcd-card"></span>
+        </div>
+        <div class="mcd-block entity">
+          <div class="mcd-head">COMMANDE</div>
+          <div class="mcd-body">🔑 id_commande INT<br>date DATE<br>id_client FK</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p>L'interface se compose de trois zones principales :</p>
+<ul>
+  <li><strong>En-tête</strong> : actions globales (importer, sauvegarder, générer le SQL, basculer le thème clair/sombre avec le bouton 🌙/☀️ — le choix est mémorisé)</li>
+  <li><strong>Panneau gauche</strong> : trois onglets pour éditer le modèle, consulter le dictionnaire ou voir le SQL généré</li>
+  <li><strong>Canvas</strong> : espace de travail visuel où le schéma Merise est affiché et éditable</li>
+</ul>
+
+<h3>Onglets du panneau gauche</h3>
+<table>
+  <tr><th>Onglet</th><th>Utilité</th></tr>
+  <tr><td><strong>📐 Modèle</strong></td><td>Créer et modifier les entités, associations et liens</td></tr>
+  <tr><td><strong>📚 Dictionnaire</strong></td><td>Vue d'ensemble de tous les attributs du modèle</td></tr>
+  <tr><td><strong>📜 SQL</strong></td><td>Affiche le script SQL généré</td></tr>
+</table>
+
+<hr>
+
+<h2 id="2-creer-un-modele">2. Créer un modèle</h2>
+
+<h3>Nouveau modèle</h3>
+<p>Cliquez sur <strong>📄 Nouveau</strong> dans l'en-tête pour réinitialiser le modèle.</p>
+
+<h3>Importer un fichier existant</h3>
+<p>Cliquez sur <strong>📂 Importer</strong> pour ouvrir un fichier :</p>
+<ul>
+  <li><code>.asi</code> — format natif AnalyseSI (ancienne version Java comprise)</li>
+  <li><code>.sql</code> — script SQL DDL (CREATE TABLE)</li>
+  <li><code>.db</code> / <code>.sqlite</code> / <code>.sqlite3</code> — base SQLite (reverse engineering)</li>
+</ul>
+<p>Le format est détecté automatiquement.</p>
+
+<hr>
+
+<h2 id="3-ajouter-des-entites">3. Ajouter des entités</h2>
+
+<h3>Créer une entité</h3>
+<ol>
+  <li>Dans l'onglet <strong>📐 Modèle</strong>, saisissez le nom dans le champ "Nom de l'entité"</li>
+  <li>Cliquez sur <strong>+ Ajouter</strong></li>
+</ol>
+<p>Le nom est automatiquement mis en majuscules.</p>
+
+<h3>Ajouter des attributs</h3>
+<ol>
+  <li>Cliquez sur le bouton <strong>➕</strong> à côté de l'entité</li>
+  <li>Remplissez le formulaire :
+    <ul>
+      <li><strong>Nom</strong> : nom de l'attribut (ex: <code>id_client</code>, <code>nom</code>, <code>email</code>)</li>
+      <li><strong>Type</strong> : type SQL (INT, VARCHAR, TEXT, DATE, DECIMAL, etc.)</li>
+      <li><strong>Taille</strong> : taille pour les types qui en acceptent (ex: <code>50</code> pour VARCHAR(50))</li>
+      <li><strong>PK</strong> : cocher si c'est une clé primaire</li>
+    </ul>
+  </li>
+  <li>Cliquez sur <strong>OK</strong></li>
+</ol>
+<p>💡 Les codes d&rsquo;attributs sont automatiquement convertis en <strong>minuscules</strong> (à la saisie, au renommage et à l&rsquo;import). Les entités restent en majuscules, les associations en minuscules.</p>
+<p class="warning">⚠️ Un code d&rsquo;attribut est <strong>unique dans tout le modèle</strong> (entités et associations confondues) : la saisie, le renommage et l&rsquo;ajout au dictionnaire d&rsquo;un code déjà utilisé sont refusés par un message d&rsquo;erreur. Seule la réutilisation d&rsquo;une entrée <strong>libre</strong> du dictionnaire est autorisée.</p></strong>
+<p>💡 <strong>Astuce</strong> : le champ <em>Nom</em> s&rsquo;autocomplète à partir du <a href="#10-le-dictionnaire-de-donnees">dictionnaire</a> — en tapant, seuls les attributs <strong>libres</strong> (non encore utilisés) sont proposés. Cliquer une suggestion remplit automatiquement le nom, le type et la taille.</p>
+
+<h3>Modifier un attribut</h3>
+<p>Double-cliquez sur le nom d'une entité pour la renommer. Double-cliquez sur un attribut pour modifier son nom, son type, sa taille et la case <strong>PK</strong> (clé primaire) — la case PK peut donc être cochée ou décochée à tout moment.</p>
+
+<h3>Supprimer</h3>
+<p>Cliquez sur <strong>🗑️</strong> pour supprimer une entité ou un attribut.</p>
+<p class="warning">⚠️ La suppression d'une entité supprime automatiquement les liens et associations qui lui sont rattachés.</p>
+
+<hr>
+
+<h2 id="4-ajouter-des-associations">4. Ajouter des associations</h2>
+
+<h3>Créer une association</h3>
+<ol>
+  <li>Saisissez le nom dans le champ "Nom de l'association"</li>
+  <li>Cliquez sur <strong>+ Ajouter</strong></li>
+</ol>
+
+<h3>Attributs d'association</h3>
+<p>Une association peut porter des attributs (propriétés de la relation). Pour en ajouter :</p>
+<ol>
+  <li>Cliquez sur <strong>➕</strong> à côté de l'association</li>
+  <li>Remplissez le formulaire comme pour un attribut d'entité (l'autocomplétion du dictionnaire s'applique aussi)</li>
+</ol>
+<p class="tip">💡 Une association qui porte des attributs suit la règle de sa cardinalité : en <strong>1:N</strong> ou <strong>1:1</strong>, ses attributs sont repliés dans la table qui porte la clé étrangère ; en <strong>N:N</strong> ou n-aire, une <strong>table porteuse</strong> (table d'association) est créée avec ces attributs.</p>
+
+<h3>Exemple visuel d'une association porteuse</h3>
+
+<div class="guide-diagram" style="justify-content:center;">
+  <div class="mcd-block entity" style="width:140px;">
+    <div class="mcd-head">CLIENT</div>
+    <div class="mcd-body">🔑 id_client INT<br>nom VARCHAR(50)</div>
+  </div>
+  <div class="mcd-line-v">
+    <span class="mcd-card">(0,N)</span>
+    <div class="mcd-conn-v"></div>
+  </div>
+  <div class="mcd-block assoc" style="width:160px;">
+    <div class="mcd-head">passe</div>
+    <div class="mcd-body">
+      ──────────<br>
+      quantite INT<br>
+      date_livraison DATE
+    </div>
+  </div>
+  <div class="mcd-line-v">
+    <div class="mcd-conn-v"></div>
+    <span class="mcd-card">(1,1)</span>
+  </div>
+  <div class="mcd-block entity" style="width:140px;">
+    <div class="mcd-head">COMMANDE</div>
+    <div class="mcd-body">🔑 id_commande INT<br>date DATE</div>
+  </div>
+</div>
+
+<hr>
+
+<h2 id="5-lier-entites-et-associations">5. Lier entités et associations</h2>
+
+<h3>Créer un lien</h3>
+<ol>
+  <li>Sélectionnez l'<strong>entité</strong> dans la liste déroulante</li>
+  <li>Sélectionnez l'<strong>association</strong></li>
+  <li>Définissez les <strong>cardinalités</strong> :
+    <ul>
+      <li><strong>Card min</strong> : <code>0</code> ou <code>1</code></li>
+      <li><strong>Card max</strong> : <code>1</code> ou <code>N</code></li>
+    </ul>
+  </li>
+  <li>Cliquez sur <strong>+ Lier</strong></li>
+</ol>
+
+<h3>Types d'associations</h3>
+<p>La transformation MCD → MPD dépend des cardinalités :</p>
+<table>
+  <tr><th>Cardinalités</th><th>Type</th><th>Résultat</th></tr>
+  <tr><td><code>(x,N)</code> — <code>(y,N)</code></td><td>N:N</td><td>Nouvelle table d'association</td></tr>
+  <tr><td><code>(x,N)</code> — <code>(1,1)</code></td><td>1:N</td><td>FK <code>NOT NULL</code> dans la table côté « 1 »</td></tr>
+  <tr><td><code>(x,N)</code> — <code>(0,1)</code></td><td>1:N</td><td>FK nullable dans la table côté « 1 »</td></tr>
+  <tr><td><code>(1,1)</code> — <code>(1,1)</code></td><td>1:1</td><td>FK <code>NOT NULL UNIQUE</code> sur une entité</td></tr>
+  <tr><td><code>(0,1)</code> — <code>(1,1)</code></td><td>1:1</td><td>FK <code>NOT NULL UNIQUE</code> dans l'entité <code>(1,1)</code></td></tr>
+  <tr><td><code>(0,1)</code> — <code>(0,1)</code></td><td>1:1</td><td>FK nullable <code>UNIQUE</code> sur une entité</td></tr>
+</table>
+<p>La cardinalité portée par un lien est le nombre d'occurrences de l'autre
+entité liées à une occurrence de cette entité : la FK est donc portée par
+l'entité dont la cardinalité max vaut 1. Les attributs d'une association 1:N
+ou 1:1 sont repliés dans cette table ; ceux d'une association N:N vont dans la
+table d'association.</p>
+
+<h3>Exemple visuel</h3>
+
+<div class="guide-diagram" style="justify-content:center;gap:4px;">
+  <div class="mcd-block entity" style="width:130px;">
+    <div class="mcd-head">CLIENT</div>
+    <div class="mcd-body">🔑 id_client<br>nom</div>
+  </div>
+  <div class="mcd-line-v">
+    <span class="mcd-card">(0,N)</span>
+    <div class="mcd-conn-v"></div>
+  </div>
+  <div class="mcd-block assoc" style="width:100px;align-self:center;">
+    <div class="mcd-head">passe</div>
+  </div>
+  <div class="mcd-line-v">
+    <div class="mcd-conn-v"></div>
+    <span class="mcd-card">(1,1)</span>
+  </div>
+  <div class="mcd-block entity" style="width:130px;">
+    <div class="mcd-head">COMMANDE</div>
+    <div class="mcd-body">🔑 id_commande<br>date</div>
+  </div>
+</div>
+
+<hr>
+
+<h2 id="6-le-canvas-interactif">6. Le canvas interactif</h2>
+<p>Le canvas affiche le schéma conceptuel (MCD) en temps réel.</p>
+
+<h3>Interactions</h3>
+<table>
+  <tr><th>Action</th><th>Résultat</th></tr>
+  <tr><td><strong>Clic-glisser sur une entité</strong></td><td>Déplacer l'entité</td></tr>
+  <tr><td><strong>Clic-glisser sur le fond</strong></td><td>Déplacer la vue (pan)</td></tr>
+  <tr><td><strong>Molette</strong></td><td>Scroller verticalement</td></tr>
+  <tr><td><strong>Shift + Molette</strong></td><td>Scroller horizontalement</td></tr>
+  <tr><td><strong>Ctrl + Molette</strong></td><td>Zoom avant/arrière</td></tr>
+  <tr><td><strong>Bouton 👁️</strong></td><td>Recentrer le canvas sur l'entité</td></tr>
+</table>
+
+<h3>Disposition automatique</h3>
+<p>Les entités sont placées automatiquement sur une grille. Dès que vous déplacez une entité manuellement, sa position est figée.</p>
+
+<hr>
+
+<h2 id="7-generer-le-sql">7. Générer le SQL</h2>
+
+<h3>Procédure</h3>
+<ol>
+  <li>Sélectionnez la <strong>syntaxe</strong> cible dans le menu déroulant (MySQL, PostgreSQL, OracleDB, SQLite)</li>
+  <li>Cliquez sur <strong>⚡ Générer</strong></li>
+  <li>Le résultat s'affiche dans l'onglet <strong>📜 SQL</strong></li>
+</ol>
+
+<h3>Syntaxes supportées</h3>
+<table>
+  <tr><th>Base</th><th>Particularités</th></tr>
+  <tr><td><strong>MySQL</strong></td><td>AUTO_INCREMENT, ENGINE=InnoDB</td></tr>
+  <tr><td><strong>PostgreSQL</strong></td><td>SERIAL, TIMESTAMP</td></tr>
+  <tr><td><strong>OracleDB</strong></td><td>Types NUMBER/VARCHAR2, GENERATED BY DEFAULT AS IDENTITY, blocs PL/SQL terminés par <code>/</code></td></tr>
+  <tr><td><strong>SQLite</strong></td><td>INTEGER, TEXT, FOREIGN KEY inline</td></tr>
+</table>
+
+<h3>Copier le SQL</h3>
+<p>Cliquez sur <strong>📋 Copier</strong> pour copier le script dans le presse-papier.</p>
+
+<hr>
+
+<h2 id="8-importer-des-donnees">8. Importer des données</h2>
+
+<h3>Depuis un fichier <code>.asi</code></h3>
+<p>Format natif compatible avec l'ancienne application AnalyseSI (Java).</p>
+
+<h3>Depuis un script SQL</h3>
+<p>Le parseur lit les <code>CREATE TABLE</code> et reconstruit le MCD :</p>
+<pre><code>CREATE TABLE client (
+  id INT NOT NULL AUTO_INCREMENT,
+  nom VARCHAR(50),
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE commande (
+  id INT NOT NULL AUTO_INCREMENT,
+  client_id INT NOT NULL,
+  FOREIGN KEY (client_id) REFERENCES client(id)
+);</code></pre>
+<p>→ Génère 2 entités + 1 association.</p>
+
+<h3>Depuis une base SQLite</h3>
+<p>Importe directement un fichier <code>.db</code>, <code>.sqlite</code> ou <code>.sqlite3</code> :</p>
+<ul>
+  <li>Connexion à la base</li>
+  <li>Extraction du schéma depuis <code>sqlite_master</code></li>
+  <li>Reconstruction du MCD avec les FK déclarées ET implicites (convention de nommage)</li>
+</ul>
+
+<h3>Détection heuristique des FK</h3>
+<p>Les colonnes nommées <code>{table}_id</code>, <code>id_{table}</code> ou <code>{table}_{pk}</code> sont automatiquement reconnues comme clés étrangères, même sans déclaration explicite <code>REFERENCES</code>.</p>
+
+<hr>
+
+<h2 id="9-sauvegarder-son-travail">9. Sauvegarder son travail</h2>
+<p>Cliquez sur <strong>💾 Sauvegarder</strong> pour exporter le modèle au format <code>.asi</code>.</p>
+<p>Le fichier <code>.asi</code> est un XML compressé (gzip) compatible avec :</p>
+<ul>
+  <li>La version Go d'AnalyseSI</li>
+  <li>L'ancienne version Java d'AnalyseSI</li>
+</ul>
+
+<h3>Utilisation en ligne de commande</h3>
+<pre><code># Générer du SQL depuis un fichier .asi
+go run ./cmd/analysesi -input mon_modele.asi -syntax MySQL
+
+# ou avec le binaire CLI compilé (make build-cli)
+./build/bin/analysesi-cli -input mon_modele.asi -syntax MySQL
+
+# Syntaxes : MySQL (défaut), PostgreSQL, OracleDB, SQLite
+go run ./cmd/analysesi -input mon_modele.asi -syntax PostgreSQL</code></pre>
+
+<hr>
+
+<h2 id="10-le-dictionnaire-de-donnees">10. Le dictionnaire de données</h2>
+<p>Le dictionnaire (onglet <strong>📚 Dictionnaire</strong>) liste <strong>tous les attributs</strong> du modèle :</p>
+<table>
+  <tr><th>Colonne</th><th>Description</th></tr>
+  <tr><td><strong>Code</strong></td><td>Identifiant technique de l'attribut</td></tr>
+  <tr><td><strong>Type</strong></td><td>Type SQL (INT, VARCHAR, DATE...)</td></tr>
+  <tr><td><strong>Statut</strong></td><td>✓ utilisé / ✗ libre</td></tr>
+  <tr><td><strong>Entité</strong></td><td>Entité ou association qui utilise l'attribut</td></tr>
+</table>
+
+<h3>Rechercher dans le dictionnaire</h3>
+<p>Utilisez la barre de recherche en haut pour filtrer par code, type ou entité.</p>
+
+<h3>Ajouter un attribut au dictionnaire</h3>
+<p>Vous pouvez pré-déclarer des attributs dans le dictionnaire avant de les affecter aux entités. Le code saisi doit être unique (un doublon est refusé).</p>
+<p class="tip">💡 À l&rsquo;import d&rsquo;un fichier <code>.asi</code>, <code>.sql</code> ou d&rsquo;une base SQLite, si un code d&rsquo;attribut est déjà présent dans le modèle, il est renommé automatiquement en le suffixant par le nom de l&rsquo;entité (ou de l&rsquo;association) qui le porte — par exemple <code>id_client</code> devient <code>id_client_commande</code> dans l&rsquo;entité <code>COMMANDE</code>. En cas de nouvelle collision, un suffixe numérique (<code>_2</code>, <code>_3</code>…) est ajouté.</p>
+
+<h3>Supprimer un attribut du dictionnaire</h3>
+<p>Le bouton <strong>✕</strong> sur une entrée du dictionnaire supprime l&rsquo;attribut du dictionnaire <strong>ainsi que</strong> de toutes les entités et associations qui l&rsquo;utilisent (une confirmation est demandée). Si l&rsquo;attribut était une clé primaire, elle est également retirée de la liste des identifiants.</p>
+
+<h3>Autocomplétion lors de la saisie</h3>
+<p>Lors de l&rsquo;ajout d&rsquo;un attribut à une entité ou une association, le champ <em>Nom</em> propose une <strong>autocomplétion</strong> depuis le dictionnaire : les attributs <strong>libres</strong> (statut ✗) apparaissent au fur et à mesure de la saisie. Sélectionner une suggestion remplit le nom, le type et la taille automatiquement — idéal pour réutiliser des définitions cohérentes.</p>
+
+<hr>
+
+<h2 id="11-reverse-engineering">11. Reverse engineering</h2>
+<p>AnalyseSI permet de reconstruire un modèle Merise à partir d'une base existante :</p>
+
+<h3>Depuis SQL</h3>
+<ol>
+  <li>Exportez le schéma de votre base au format SQL DDL</li>
+  <li>Importez-le via <strong>📂 Importer</strong> (fichier <code>.sql</code>)</li>
+  <li>Le MCD est reconstruit avec entités, attributs et associations</li>
+</ol>
+
+<h3>Depuis SQLite</h3>
+<ol>
+  <li>Placez votre fichier <code>.db</code> / <code>.sqlite</code> à un emplacement accessible</li>
+  <li>Importez-le via <strong>📂 Importer</strong></li>
+  <li>AnalyseSI se connecte à la base, lit le schéma et reconstruit le MCD</li>
+</ol>
+
+<h3>Ce qui est détecté</h3>
+<table>
+  <tr><th>Élément</th><th>Détection</th></tr>
+  <tr><td>Tables</td><td>→ Entités</td></tr>
+  <tr><td>Colonnes</td><td>→ Attributs</td></tr>
+  <tr><td>Types SQL</td><td>→ Types Merise</td></tr>
+  <tr><td>PRIMARY KEY</td><td>→ Identifiant</td></tr>
+  <tr><td>FOREIGN KEY explicite</td><td>→ Association</td></tr>
+  <tr><td>FK implicite (convention)</td><td>→ Association (heuristique)</td></tr>
+</table>
+
+<hr>
+
+<h2 id="12-raccourcis-et-astuces">12. Raccourcis et astuces</h2>
+
+<h3>Renommage rapide</h3>
+<p>Double-cliquez sur n'importe quel nom (entité, association, attribut) pour le modifier.</p>
+
+<h3>Recherche d'entité</h3>
+<p>Utilisez la barre de recherche dans l'onglet <strong>📐 Modèle</strong> pour filtrer les entités.</p>
+
+<h3>Recentrage canvas</h3>
+<p>Cliquez sur <strong>👁️</strong> à côté d'une entité dans la liste pour centrer le canvas dessus.</p>
+
+<h3>Surbrillance</h3>
+<p>L'entité recherchée est surlignée en vert avec un halo lumineux pendant 3 secondes.</p>
+
+<hr>
+
+<h2>Annexes</h2>
+
+<h3>Types SQL supportés</h3>
+<p><code>INT</code>, <code>INTEGER</code>, <code>BIGINT</code>, <code>SMALLINT</code>, <code>TINYINT</code>, <code>MEDIUMINT</code>, <code>VARCHAR</code>, <code>VARCHAR2</code>, <code>NVARCHAR</code>, <code>NVARCHAR2</code>, <code>CHAR</code>, <code>TEXT</code>, <code>MEDIUMTEXT</code>, <code>LONGTEXT</code>, <code>CLOB</code>, <code>NCLOB</code>, <code>BFILE</code>, <code>LONG</code>, <code>XMLTYPE</code>, <code>DATE</code>, <code>DATETIME</code>, <code>TIMESTAMP</code>, <code>FLOAT</code>, <code>DOUBLE</code>, <code>REAL</code>, <code>BINARY_DOUBLE</code>, <code>BINARY_FLOAT</code>, <code>DECIMAL</code>, <code>NUMERIC</code>, <code>NUMBER</code>, <code>BOOLEAN</code>, <code>BOOL</code>, <code>BLOB</code>, <code>SERIAL</code>, <code>BIGSERIAL</code>, <code>ENUM</code>, <code>SET</code></p>
+
+<h3>Extensions de fichier</h3>
+<table>
+  <tr><th>Extension</th><th>Format</th></tr>
+  <tr><td><code>.asi</code></td><td>AnalyseSI (XML gzip)</td></tr>
+  <tr><td><code>.sql</code></td><td>Script SQL DDL</td></tr>
+  <tr><td><code>.db</code></td><td>Base SQLite</td></tr>
+  <tr><td><code>.sqlite</code></td><td>Base SQLite</td></tr>
+  <tr><td><code>.sqlite3</code></td><td>Base SQLite</td></tr>
+</table>
+
+<hr>
+
+<p><em>Documentation mise à jour le 26 décembre 2026 — AnalyseSI {{VERSION}}</em></p>
