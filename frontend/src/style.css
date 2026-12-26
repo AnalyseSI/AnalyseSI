@@ -552,6 +552,16 @@ body {
   background: var(--primary-light);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
+.guide-screenshot {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 16px auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+
 .guide-body a { color: var(--primary); text-decoration: none; }
 .guide-body a:hover { text-decoration: underline; }
 

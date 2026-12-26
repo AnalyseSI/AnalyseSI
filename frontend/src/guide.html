@@ -26,52 +26,7 @@
 
 <h3>Interface</h3>
 
-<div class="guide-diagram">
-  <div class="gd-header">
-    <span>📐 AnalyseSI · 📂 Importer · 💾 Sauvegarder · 📄 Nouveau · MySQL ▼ · ⚡ Générer · ❓</span>
-  </div>
-  <div class="gd-split">
-    <div class="gd-left">
-      <div class="gd-tabs">📐 Modèle ｜ 📚 Dictionnaire ｜ 📜 SQL</div>
-      <div class="gd-tree">
-        <div class="gd-entity">🏛️ CLIENT</div>
-        <div class="gd-attr">🔑 id_client INT</div>
-        <div class="gd-attr">nom VARCHAR(50)</div>
-        <div class="gd-entity" style="margin-top:8px;">🏛️ COMMANDE</div>
-        <div class="gd-attr">🔑 id_commande INT</div>
-        <div class="gd-attr">date DATE</div>
-      </div>
-    </div>
-    <div class="gd-divider"></div>
-    <div class="gd-right">
-      <div class="gd-label">Canvas MCD</div>
-      <div class="gd-canvas">
-        <div class="mcd-block entity">
-          <div class="mcd-head">CLIENT</div>
-          <div class="mcd-body">🔑 id_client INT<br>nom VARCHAR(50)</div>
-        </div>
-        <div class="mcd-line-h">
-          <span class="mcd-card">(0,N)</span>
-          <div class="mcd-conn"></div>
-          <span class="mcd-card">(1,1)</span>
-        </div>
-        <div class="mcd-block assoc">
-          <div class="mcd-head">passe</div>
-          <div class="mcd-body">(date)</div>
-        </div>
-        <div class="mcd-line-h">
-          <span class="mcd-card"></span>
-          <div class="mcd-conn"></div>
-          <span class="mcd-card"></span>
-        </div>
-        <div class="mcd-block entity">
-          <div class="mcd-head">COMMANDE</div>
-          <div class="mcd-body">🔑 id_commande INT<br>date DATE<br>id_client FK</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<img class="guide-screenshot" src="{{SCREENSHOT}}" alt="Interface d'AnalyseSI" />
 
 <p>L'interface se compose de trois zones principales :</p>
 <ul>

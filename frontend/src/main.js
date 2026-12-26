@@ -1236,6 +1236,7 @@ window.switchTab = function(tab) {
 
 // --- Guide ---
 import guideHtml from './guide.html?raw';
+import interfaceScreenshot from './assets/analysesi-interface.png';
 
 window.openGuide = async function() {
   const overlay = document.getElementById('guideOverlay');
@@ -1244,6 +1245,7 @@ window.openGuide = async function() {
   const version = await GetVersion();
   
   let html = guideHtml.replace(/\{\{VERSION\}\}/g, version);
+  html = html.replace(/\{\{SCREENSHOT\}\}/g, interfaceScreenshot);
   body.innerHTML = html;
   
   // Fix TOC links: scroll inside the modal instead of the main page
