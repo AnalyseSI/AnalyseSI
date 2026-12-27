@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnalyseSI — Modélisation Merise</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="header">
+      <img src="/src/assets/logo.webp" alt="AnalyseSI" class="logo" />
+      <h1>AnalyseSI</h1>
+      <span class="subtitle" id="versionLabel"></span>
+      <div class="header-actions">
+        <button onclick="window.importFile()" title="Importer un fichier (.asi, .sql, .db)">📂 Importer</button>
+        <button onclick="window.exportASI()" title="Sauvegarder le modèle en .asi">💾 Sauvegarder</button>
+        <button onclick="clearModel()" title="Nouveau modèle">📄 Nouveau</button>
+        <div class="db-select" id="dbSelect">
+          <div class="db-select-trigger" onclick="window.toggleDbDropdown()">
+            <svg class="db-icon" viewBox="0 0 24 24" width="16" height="16">
+              <path fill="#00758F" d="M12 3c-4.28 0-7.75 1.75-7.75 3.91v10.18c0 2.16 3.47 3.91 7.75 3.91s7.75-1.75 7.75-3.91V6.91C19.75 4.75 16.28 3 12 3zm0 1.5c3.49 0 6.25 1.3 6.25 2.41 0 .2-.2.45-.57.75a7.8 7.8 0 0 0-1.43-.62C14.6 5.85 13.35 5.3 12 5.3c-1.36 0-2.6.56-4.25 1.24-.5.22-.98.45-1.43.62-.37-.3-.57-.55-.57-.75 0-1.1 2.76-2.41 6.25-2.41zm-6.25 4.76c.49.36 1.16.7 2.04 1.01C9.1 10.4 10.54 10.7 12 10.7c1.46 0 2.9-.3 4.21-.93.88-.31 1.55-.65 2.04-1.01v1.97c0 .48-.53.96-1.42 1.36-1.21.54-2.96.9-4.83.9s-3.62-.36-4.83-.9c-.89-.4-1.42-.88-1.42-1.36V9.26zm0 3.74c.49.36 1.16.7 2.04 1.01 1.31.64 2.75.94 4.21.94 1.46 0 2.9-.3 4.21-.93.88-.31 1.55-.65 2.04-1.01v1.97c0 .48-.53.96-1.42 1.36-1.21.54-2.96.9-4.83.9s-3.62-.36-4.83-.9c-.89-.4-1.42-.88-1.42-1.36v-1.97z"/>
+            </svg>
+            <span class="db-label" id="dbLabel">MySQL</span>
+            <span class="db-arrow">▾</span>
+          </div>
+          <div class="db-dropdown" id="dbDropdown" style="display:none;">
+            <div class="db-option selected" data-value="MySQL" onclick="window.selectDb('MySQL')">
+              <svg class="db-icon" viewBox="0 0 24 24" width="16" height="16"><path fill="#00758F" d="M12 3c-4.28 0-7.75 1.75-7.75 3.91v10.18c0 2.16 3.47 3.91 7.75 3.91s7.75-1.75 7.75-3.91V6.91C19.75 4.75 16.28 3 12 3zm0 1.5c3.49 0 6.25 1.3 6.25 2.41 0 .2-.2.45-.57.75a7.8 7.8 0 0 0-1.43-.62C14.6 5.85 13.35 5.3 12 5.3c-1.36 0-2.6.56-4.25 1.24-.5.22-.98.45-1.43.62-.37-.3-.57-.55-.57-.75 0-1.1 2.76-2.41 6.25-2.41zm-6.25 4.76c.49.36 1.16.7 2.04 1.01C9.1 10.4 10.54 10.7 12 10.7c1.46 0 2.9-.3 4.21-.93.88-.31 1.55-.65 2.04-1.01v1.97c0 .48-.53.96-1.42 1.36-1.21.54-2.96.9-4.83.9s-3.62-.36-4.83-.9c-.89-.4-1.42-.88-1.42-1.36V9.26zm0 3.74c.49.36 1.16.7 2.04 1.01 1.31.64 2.75.94 4.21.94 1.46 0 2.9-.3 4.21-.93.88-.31 1.55-.65 2.04-1.01v1.97c0 .48-.53.96-1.42 1.36-1.21.54-2.96.9-4.83.9s-3.62-.36-4.83-.9c-.89-.4-1.42-.88-1.42-1.36v-1.97z"/></svg>
+              MySQL
+            </div>
+            <div class="db-option" data-value="PostgreSQL" onclick="window.selectDb('PostgreSQL')">
+              <svg class="db-icon" viewBox="0 0 24 24" width="16" height="16"><path fill="#336791" d="M12 2C8.5 2 6.5 3.5 5.5 5.5S4.5 9 4.5 11c0 2 .5 4 1.5 5.5s2.5 2 4 2.5c.5.2 1 .3 1.5.3.5 0 1-.1 1.5-.3 1.5-.5 3-1 4-2.5s1.5-3.5 1.5-5.5c0-2-.5-4.5-1.5-6.5S15.5 2 12 2zm0 2c2 0 3.5 1 4.5 2.5S18 10 18 12c0 1.5-.5 3-1.5 4s-2 1.5-3 2c-.5.2-1 .3-1.5.3s-1-.1-1.5-.3c-1-.5-2-1-3-2s-1.5-2.5-1.5-4c0-2 .5-4 1.5-5.5S10 4 12 4zm-1.5 3c-.3 0-.5.2-.5.5v1c0 .3.2.5.5.5h3c.3 0 .5-.2.5-.5v-1c0-.3-.2-.5-.5-.5h-3zm0 3c-.3 0-.5.2-.5.5v1c0 .3.2.5.5.5h3c.3 0 .5-.2.5-.5v-1c0-.3-.2-.5-.5-.5h-3zm0 3c-.3 0-.5.2-.5.5v.5c0 .3.2.5.5.5h1.5c.3 0 .5-.2.5-.5v-.5c0-.3-.2-.5-.5-.5h-1.5z"/></svg>
+              PostgreSQL
+            </div>
+            <div class="db-option" data-value="OracleDB" onclick="window.selectDb('OracleDB')">
+              <svg class="db-icon" viewBox="0 0 24 24" width="16" height="16"><path fill="#F80000" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 17c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7zm0-12c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>
+              Oracle
+            </div>
+            <div class="db-option" data-value="SQLite" onclick="window.selectDb('SQLite')">
+              <svg class="db-icon" viewBox="0 0 24 24" width="16" height="16"><rect x="1" y="2" width="22" height="20" rx="4" fill="#003B57"/><path fill="#FFFFFF" d="M6.5 7c-.3 0-.5.2-.5.5s.2.5.5.5h3.3l-3.8 5.3c-.2.2-.1.5.1.7.1.1.2.2.4.2h5c.3 0 .5-.2.5-.5s-.2-.5-.5-.5H8.2l3.8-5.3c.2-.2.1-.5-.1-.7-.1-.1-.2-.2-.4-.2H6.5zm6 0c-.3 0-.5.2-.5.5s.2.5.5.5h1.5v8c0 .3.2.5.5.5s.5-.2.5-.5V8H18c.3 0 .5-.2.5-.5s-.2-.5-.5-.5h-5z"/></svg>
+              SQLite
+            </div>
+          </div>
+        </div>
+        <input type="hidden" id="sqlSyntax" value="MySQL" />
+        <button onclick="generateSQL()" class="btn-primary-header" title="Générer le SQL">⚡ Générer</button>
+        <button onclick="window.toggleTheme()" id="themeToggle" title="Passer au thème sombre" class="btn-theme">🌙</button>
+        <button onclick="window.openGuide()" title="Guide d'utilisation" class="btn-help">❓</button>
+      </div>
+    </header>
+
+    <!-- Main layout -->
+    <div id="main">
+      <!-- LEFT PANEL: Data entry -->
+      <aside id="left-panel">
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchTab('modele')" id="tab-modele">📐 Modèle</button>
+          <button class="tab-btn" onclick="switchTab('dico')" id="tab-dico">📚 Dictionnaire</button>
+          <button class="tab-btn" onclick="switchTab('sql')" id="tab-sql">📜 SQL</button>
+        </div>
+
+        <!-- Tab: Modèle -->
+        <div class="tab-content" id="panel-modele">
+          <div class="panel-section">
+            <h3>🏛️ Entités <span id="entityCount" class="count-badge"></span></h3>
+            <input type="text" id="entitySearch" class="search-input" placeholder="🔍 Rechercher une entité…" oninput="window.filterEntities()" />
+            <div class="entity-list" id="entityList"></div>
+            <div class="add-form">
+              <input type="text" id="entityNameInput" placeholder="Nom de l'entité" />
+              <button onclick="addEntity()">+ Ajouter</button>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <h3>🔗 Associations</h3>
+            <div class="assoc-list" id="assocList"></div>
+            <div class="add-form">
+              <input type="text" id="assocNameInput" placeholder="Nom de l'association" />
+              <button onclick="addAssociation()">+ Ajouter</button>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <h3>🔗 Liens (cardinalités)</h3>
+            <div class="link-list" id="linkList"></div>
+            <div class="add-form">
+              <select id="linkEntity"></select>
+              <select id="linkAssoc"></select>
+              <select id="linkCardMin"><option>0</option><option>1</option></select>
+              <select id="linkCardMax"><option>N</option><option>1</option></select>
+              <button onclick="addLink()">+ Lier</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Dictionnaire -->
+        <div class="tab-content" id="panel-dico" style="display:none;">
+          <div class="panel-section">
+            <h3>📚 Dictionnaire de données</h3>
+            <input type="text" id="dicoSearch" class="search-input" placeholder="🔍 Rechercher dans le dictionnaire…" oninput="window.filterDictionary()" />
+            <div id="dictionaryList" class="dico-list"></div>
+            <div class="add-form">
+              <input type="text" id="dicoNameInput" placeholder="nom" style="flex:2;" />
+              <select id="dicoTypeInput">
+                <option>INT</option><option>VARCHAR</option><option>TEXT</option>
+                <option>DATE</option><option>DATETIME</option><option>FLOAT</option>
+                <option>DECIMAL</option><option>BOOLEAN</option><option>BIGINT</option>
+              </select>
+              <input type="number" id="dicoSizeInput" placeholder="T" value="0" style="width:40px;" />
+              <button onclick="window.addDictionaryEntry()">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: SQL -->
+        <div class="tab-content" id="panel-sql" style="display:none;">
+          <div class="panel-section">
+            <button onclick="generateSQL()" class="btn-primary">⚡ Générer le SQL</button>
+          </div>
+          <div class="panel-section" id="sqlOutputSection" style="display:none;">
+            <h3>📜 SQL Généré</h3>
+            <pre id="sqlOutput" class="sql-output"></pre>
+            <button onclick="copySQL()">📋 Copier</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT PANEL: Schema visualization -->
+      <main id="right-panel">
+        <div id="schemaToolbar">
+          <span id="schemaTitle">Schéma conceptuel (MCD)</span>
+        </div>
+        <canvas id="schemaCanvas"></canvas>
+      </main>
+    </div>
+  </div>
+
+  <!-- Guide modal -->
+  <div id="guideOverlay" class="guide-overlay" style="display:none;" onclick="window.closeGuide(event)">
+    <div class="guide-modal">
+      <div class="guide-header">
+        <h2>📖 Guide d'utilisation</h2>
+        <button class="guide-close" onclick="window.closeGuide()">✕</button>
+      </div>
+      <div class="guide-body" id="guideBody"></div>
+    </div>
+  </div>
+
+  <script src="/src/main.js" type="module"></script>
+</body>
+</html>

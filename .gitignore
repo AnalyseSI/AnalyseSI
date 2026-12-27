@@ -1,12 +1,27 @@
-*.iml
-.idea
-.settings
-.project
-.classpath
-.project
-/build
-/bin
-/doc
-/classes
-/out
+# Go binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
 
+# Wails build output
+/build/
+
+# Dependencies
+/frontend/node_modules/
+/frontend/dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Old Java project
+OLD/
